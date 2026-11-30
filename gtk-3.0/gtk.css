@@ -308,7 +308,7 @@ infobar.warning > revealer > box { background-color: alpha(@forja_yellow, 0.2); 
 *:link, button.link > label { color: #e6e1d6; }
 *:visited { color: @forja_fg2; }
 
-/* ---------- Window controls: 14px dots 4px apart, minimize · maximize · close ----------
+/* ---------- Window controls: dots 8px apart, minimize · maximize · close ----------
    Figma "Window Control": Default (dot), Hover (dark glyph), Pressed (darker),
    Backdrop (gray). Selectors repeat the .default-decoration form so they beat
    Adwaita's 26px titlebutton sizing in server-side frames. */
@@ -319,7 +319,7 @@ headerbar.default-decoration button.titlebutton,
   min-width: 14px;
   min-height: 14px;
   padding: 0;
-  margin: 0 -1px; /* Muffin reserves 22px per button: pull the dots to ~4px apart */
+  margin: 0 1px; /* Muffin reserves 22px per button: dots end up 8px apart */
   border: none;
   border-radius: 999px;
   background-image: none;

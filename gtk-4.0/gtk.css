@@ -212,7 +212,7 @@ link, .link, label link {
 }
 
 /* ---------- macOS-style window controls (libadwaita / GTK4 CSD) ---------- */
-windowcontrols { border-spacing: 4px; }
+windowcontrols { border-spacing: 8px; }
 windowcontrols > button {
   min-width: 14px;
   min-height: 14px;
