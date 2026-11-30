@@ -75,8 +75,8 @@ headerbar, .titlebar:not(headerbar), headerbar:backdrop {
   background-image: none;
   background-color: @forja_bg;
   color: @forja_fg;
-  border-color: @forja_border;
-  box-shadow: inset 0 -1px @forja_border;
+  border-color: transparent;
+  box-shadow: none;  /* unified with the content, no separator line */
   min-height: 40px;
 }
 headerbar .title { font-weight: 500; letter-spacing: -0.2px; color: @forja_fg; }
@@ -87,6 +87,8 @@ headerbar:backdrop .title, .titlebar:backdrop .title { color: @forja_fg3; }
 headerbar.default-decoration, .titlebar.default-decoration {
   min-height: 22px;
   padding: 3px 11px;
+  border: none;      /* no separator line under the titlebar */
+  box-shadow: none;
 }
 headerbar .subtitle { color: @forja_fg3; }
 
@@ -95,8 +97,12 @@ headerbar .subtitle { color: @forja_fg3; }
 placessidebar list, stacksidebar list {
   background-color: @forja_sidebar;
   color: @forja_fg2;
-  border-color: @forja_border;
+  border-color: transparent;
 }
+/* No line between sidebar and content: the darker fill already separates them */
+.sidebar:not(separator):dir(ltr), .sidebar:not(separator):dir(rtl),
+stacksidebar.sidebar:dir(ltr) list, stacksidebar.sidebar:dir(rtl) list,
+stacksidebar.sidebar.left list, stacksidebar.sidebar.right list { border-style: none; }
 placessidebar row, stacksidebar row { border-radius: 8px; margin: 1px 8px; min-height: 34px; padding: 0 4px; background-color: transparent; }
 .sidebar list, stacksidebar list, placessidebar list { background-color: @forja_sidebar; }
 stacksidebar list { padding: 7px 0; }
@@ -264,7 +270,9 @@ notebook > header tab { color: @forja_fg3; }
 notebook > header tab:checked { color: @forja_fg; box-shadow: inset 0 -2px @forja_accent; }
 notebook > stack:not(:only-child) { background-color: @forja_view; }
 
-frame > border, .frame { border-color: @forja_border; border-radius: 10px; }
+/* Groups are told apart by fill (see the card below), not by outlines */
+frame > border { border-style: none; }
+.frame { border-color: @forja_border; border-radius: 10px; }
 
 /* Grouped rows: a #333230 card, 10px corners, hairline separators */
 frame > list, frame > border + list, list.frame, list.boxed-list {
@@ -350,7 +358,9 @@ headerbar button.titlebutton.maximize:hover, .titlebar button.titlebutton.maximi
 .titlebar.default-decoration button.titlebutton:backdrop { background-image: none; background-color: #3a3937; }
 
 /* Rounded window corners for CSD windows */
-decoration { border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(226, 226, 226, 0.10), 0 12px 32px rgba(0, 0, 0, 0.5); }
-decoration:backdrop { box-shadow: 0 0 0 1px rgba(226, 226, 226, 0.08), 0 6px 16px rgba(0, 0, 0, 0.35); }
+/* Apple-like: no light outline, a hairline of shade and a large soft drop shadow
+   (server-side frames get the same look from the forja-shadows extension) */
+decoration { border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 14px 40px rgba(0, 0, 0, 0.55); }
+decoration:backdrop { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 8px 26px rgba(0, 0, 0, 0.35); }
 headerbar, .titlebar { border-radius: 10px 10px 0 0; }
 .maximized headerbar, .tiled headerbar, .maximized decoration { border-radius: 0; }

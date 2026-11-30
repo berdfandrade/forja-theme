@@ -21,6 +21,16 @@ if echo "$DESKTOP" | grep -qi cinnamon; then
   gsettings set org.cinnamon.desktop.wm.preferences theme 'Forja'
   gsettings set org.cinnamon.desktop.wm.preferences button-layout ':minimize,maximize,close'
   gsettings set org.cinnamon.desktop.wm.preferences titlebar-font 'Geist Medium 10' 2>/dev/null || true
+  # Sombras suaves das janelas: só uma extensão alcança as sombras do Muffin
+  EXT=forja-shadows@berdfandrade
+  mkdir -p "$HOME/.local/share/cinnamon/extensions"
+  ln -sfn "$THEME_DIR/cinnamon-extension/$EXT" "$HOME/.local/share/cinnamon/extensions/$EXT"
+  python3 -I - "$EXT" <<'PY'
+import ast, subprocess, sys
+cur = ast.literal_eval(subprocess.check_output(["gsettings", "get", "org.cinnamon", "enabled-extensions"], text=True).replace("@as ", ""))
+if sys.argv[1] not in cur:
+    subprocess.check_call(["gsettings", "set", "org.cinnamon", "enabled-extensions", repr(cur + [sys.argv[1]])])
+PY
   echo "✓ Cinnamon: tema GTK e do desktop (painel, menu, applets) aplicados."
 else
   gsettings set org.gnome.desktop.interface gtk-theme 'Forja'

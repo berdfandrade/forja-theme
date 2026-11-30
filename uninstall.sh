@@ -12,6 +12,14 @@ rm -rf "$HOME/.themes/Forja"
 if command -v gsettings >/dev/null 2>&1; then
   gsettings reset org.gnome.desktop.interface gtk-theme
   if gsettings list-schemas | grep -qx org.cinnamon.theme; then
+    EXT=forja-shadows@berdfandrade
+    python3 -I - "$EXT" <<'PY'
+import ast, subprocess, sys
+cur = ast.literal_eval(subprocess.check_output(["gsettings", "get", "org.cinnamon", "enabled-extensions"], text=True).replace("@as ", ""))
+if sys.argv[1] in cur:
+    subprocess.check_call(["gsettings", "set", "org.cinnamon", "enabled-extensions", repr([e for e in cur if e != sys.argv[1]])])
+PY
+    rm -f "$HOME/.local/share/cinnamon/extensions/$EXT"
     gsettings reset org.cinnamon.desktop.interface gtk-theme
     gsettings reset org.cinnamon.desktop.wm.preferences theme
     gsettings reset org.cinnamon.theme name
