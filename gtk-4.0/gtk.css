@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Forja — GTK4 / libadwaita
+   Warp warmth (warm near-black, parchment text, monochrome) +
+   Vercel precision (shadow-as-border, 6px radius, Geist, blue focus ring)
+   Install: ~/.config/gtk-4.0/gtk.css
+   ========================================================================== */
+
+/* ---------- Tokens: libadwaita >= 1.6 (CSS variables) ---------- */
+:root {
+  --accent-bg-color: #ede9e0;
+  --accent-fg-color: #171615;
+  --accent-color: #e6e1d6;
+
+  --destructive-bg-color: #d9443a;
+  --destructive-fg-color: #faf9f6;
+  --destructive-color: #ff7a70;
+
+  --success-bg-color: #2f9e6b;
+  --success-fg-color: #faf9f6;
+  --success-color: #5fd6a0;
+
+  --warning-bg-color: #c98a1a;
+  --warning-fg-color: rgba(0, 0, 0, 0.85);
+  --warning-color: #f5b74a;
+
+  --error-bg-color: #d9443a;
+  --error-fg-color: #faf9f6;
+  --error-color: #ff7a70;
+
+  --window-bg-color: #121110;
+  --window-fg-color: #faf9f6;
+  --view-bg-color: #171615;
+  --view-fg-color: #faf9f6;
+
+  --headerbar-bg-color: #121110;
+  --headerbar-fg-color: #faf9f6;
+  --headerbar-border-color: #faf9f6;
+  --headerbar-backdrop-color: #121110;
+  --headerbar-shade-color: rgba(226, 226, 226, 0.08);
+  --headerbar-darker-shade-color: rgba(226, 226, 226, 0.12);
+
+  --sidebar-bg-color: #0e0d0c;
+  --sidebar-fg-color: #afaeac;
+  --sidebar-backdrop-color: #0e0d0c;
+  --sidebar-shade-color: rgba(0, 0, 0, 0.25);
+  --sidebar-border-color: rgba(226, 226, 226, 0.08);
+
+  --secondary-sidebar-bg-color: #121110;
+  --secondary-sidebar-fg-color: #afaeac;
+  --secondary-sidebar-backdrop-color: #121110;
+  --secondary-sidebar-shade-color: rgba(0, 0, 0, 0.25);
+  --secondary-sidebar-border-color: rgba(226, 226, 226, 0.08);
+
+  --card-bg-color: #333230;
+  --card-fg-color: #faf9f6;
+  --card-shade-color: rgba(0, 0, 0, 0.36);
+
+  --dialog-bg-color: #1c1b19;
+  --dialog-fg-color: #faf9f6;
+
+  --popover-bg-color: #1c1b19;
+  --popover-fg-color: #faf9f6;
+  --popover-shade-color: rgba(0, 0, 0, 0.25);
+
+  --thumbnail-bg-color: #1c1b19;
+  --thumbnail-fg-color: #faf9f6;
+
+  --shade-color: rgba(0, 0, 0, 0.25);
+  --scrollbar-outline-color: rgba(0, 0, 0, 0.5);
+  --border-color: rgba(226, 226, 226, 0.12);
+}
+
+/* ---------- Tokens: libadwaita <= 1.5 (named colors) ---------- */
+@define-color accent_bg_color #ede9e0;
+@define-color accent_fg_color #171615;
+@define-color accent_color #e6e1d6;
+
+@define-color destructive_bg_color #d9443a;
+@define-color destructive_fg_color #faf9f6;
+@define-color destructive_color #ff7a70;
+
+@define-color success_bg_color #2f9e6b;
+@define-color success_fg_color #faf9f6;
+@define-color success_color #5fd6a0;
+
+@define-color warning_bg_color #c98a1a;
+@define-color warning_fg_color rgba(0, 0, 0, 0.85);
+@define-color warning_color #f5b74a;
+
+@define-color error_bg_color #d9443a;
+@define-color error_fg_color #faf9f6;
+@define-color error_color #ff7a70;
+
+@define-color window_bg_color #121110;
+@define-color window_fg_color #faf9f6;
+@define-color view_bg_color #171615;
+@define-color view_fg_color #faf9f6;
+
+@define-color headerbar_bg_color #121110;
+@define-color headerbar_fg_color #faf9f6;
+@define-color headerbar_border_color #faf9f6;
+@define-color headerbar_backdrop_color #121110;
+@define-color headerbar_shade_color rgba(226, 226, 226, 0.08);
+@define-color headerbar_darker_shade_color rgba(226, 226, 226, 0.12);
+
+@define-color sidebar_bg_color #0e0d0c;
+@define-color sidebar_fg_color #afaeac;
+@define-color sidebar_backdrop_color #0e0d0c;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+
+@define-color secondary_sidebar_bg_color #121110;
+@define-color secondary_sidebar_fg_color #afaeac;
+@define-color secondary_sidebar_backdrop_color #121110;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.25);
+
+@define-color card_bg_color #333230;
+@define-color card_fg_color #faf9f6;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color dialog_bg_color #1c1b19;
+@define-color dialog_fg_color #faf9f6;
+
+@define-color popover_bg_color #1c1b19;
+@define-color popover_fg_color #faf9f6;
+@define-color popover_shade_color rgba(0, 0, 0, 0.25);
+
+@define-color thumbnail_bg_color #1c1b19;
+@define-color thumbnail_fg_color #faf9f6;
+
+@define-color shade_color rgba(0, 0, 0, 0.25);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+/* ---------- Typography (Geist if installed, Inter fallback) ---------- */
+window, popover, dialog {
+  font-family: "Geist", "Inter", "Cantarell", sans-serif;
+  font-feature-settings: "liga";
+}
+
+.title-1 { letter-spacing: -0.04em; font-weight: 600; }
+.title-2 { letter-spacing: -0.03em; font-weight: 600; }
+.title-3, .title-4 { letter-spacing: -0.02em; font-weight: 600; }
+.heading, windowtitle .title { letter-spacing: -0.01em; font-weight: 600; }
+
+/* Warp editorial micro-labels */
+.caption-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 400;
+  color: #868584;
+}
+
+.monospace, textview.monospace, .terminal {
+  font-family: "Geist Mono", "JetBrains Mono", monospace;
+}
+
+.dim-label, .dimmed { color: #868584; opacity: 1; }
+
+/* ---------- Shadow-as-border (Vercel) ---------- */
+.card, list.boxed-list, .boxed-list {
+  border-radius: 10px;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.20);
+}
+list.boxed-list > row:not(:last-child), .boxed-list > row:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+popover > contents, popover.menu > contents {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(226, 226, 226, 0.12),
+              0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Buttons: Earth Gray pills of Warp, 6px radius of Vercel ---------- */
+button:not(.flat):not(.circular):not(.pill):not(.osd):not(.image-button):not(.suggested-action):not(.destructive-action) {
+  border-radius: 6px;
+}
+
+button.suggested-action {
+  background-color: #ede9e0;
+  color: #171615;
+  font-weight: 500;
+}
+button.suggested-action:hover { background-color: #faf9f6; }
+button.suggested-action:active { background-color: #d9d4c8; }
+
+button.destructive-action { background-color: #ff5b4f; color: #faf9f6; }
+/* Figma "Destructive, Hover": the red fill drops to near-black */
+button.destructive-action:hover { background-color: #191918; }
+button.destructive-action:active { background-color: #0e0d0c; }
+
+button.pill { font-weight: 500; }
+
+/* ---------- Focus ring: Vercel blue ---------- */
+*:focus-visible {
+  outline-color: hsla(212, 100%, 58%, 0.75);
+}
+
+/* ---------- Entries ---------- */
+entry, spinbutton, .search-entry, searchbar entry {
+  border-radius: 6px;
+}
+
+/* ---------- Selection ---------- */
+selection, text selection, label selection {
+  background-color: rgba(237, 233, 224, 0.22);
+  color: #faf9f6;
+}
+
+/* ---------- Links (Warp: underline, not color) ---------- */
+link, .link, label link {
+  color: #e6e1d6;
+}
+
+/* ---------- macOS-style window controls (libadwaita / GTK4 CSD) ---------- */
+windowcontrols { border-spacing: 4px; }
+windowcontrols > button {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+windowcontrols > button > image {
+  padding: 2px;
+  border-radius: 999px;
+  background-color: #3a3937;
+  color: transparent;
+  box-shadow: none;
+  -gtk-icon-size: 10px;
+}
+windowcontrols > button:hover > image { color: rgba(23, 22, 21, 0.85); }
+
+windowcontrols > button.close > image    { background-color: #ff5b4f; }
+windowcontrols > button.minimize > image { background-color: #de1d8d; }
+windowcontrols > button.maximize > image { background-color: #0a72ef; }
+
+windowcontrols > button.close:active > image    { background-color: #c9372d; }
+windowcontrols > button.minimize:active > image { background-color: #a8126a; }
+windowcontrols > button.maximize:active > image { background-color: #0857b8; }
+
+windowcontrols > button:backdrop > image { background-color: #3a3937; }
+windowcontrols > button.close:backdrop:hover > image    { background-color: #ff5b4f; }
+windowcontrols > button.minimize:backdrop:hover > image { background-color: #de1d8d; }
+windowcontrols > button.maximize:backdrop:hover > image { background-color: #0a72ef; }

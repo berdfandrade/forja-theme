@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Forja
+Comment=Warm dark theme — Warp warmth, Vercel precision
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Forja

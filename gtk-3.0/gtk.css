@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Forja — GTK3
+   Builds on GTK's bundled Adwaita-dark and repaints it with Forja tokens.
+   Install: ~/.themes/Forja/gtk-3.0/gtk.css
+   ========================================================================== */
+
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+/* ---------- Tokens ---------- */
+@define-color forja_bg        #121110;  /* warm near-black */
+@define-color forja_view      #171615;
+@define-color forja_sidebar   #0e0d0c;
+@define-color forja_raised    #1c1b19;  /* popovers, dialogs */
+@define-color forja_card      #333230;  /* grouped setting rows */
+@define-color forja_button    #353534;  /* Warp Earth Gray */
+@define-color forja_button_hv #403f3d;
+@define-color forja_fg        #faf9f6;  /* Warm Parchment */
+@define-color forja_fg2       #afaeac;  /* Ash Gray */
+@define-color forja_fg3       #868584;  /* Stone Gray */
+@define-color forja_border    rgba(226, 226, 226, 0.12);
+@define-color forja_accent    #ede9e0;
+@define-color forja_accent_fg #171615;
+@define-color forja_focus     #2e8bff;  /* Vercel focus blue, lifted for dark */
+@define-color forja_red       #ff5b4f;  /* Vercel Ship Red */
+@define-color forja_green     #3ecf8e;
+@define-color forja_yellow    #f5a524;
+
+/* Colors Adwaita GTK3 exposes to apps */
+@define-color theme_bg_color @forja_bg;
+@define-color theme_fg_color @forja_fg;
+@define-color theme_base_color @forja_view;
+@define-color theme_text_color @forja_fg;
+@define-color theme_selected_bg_color @forja_accent;
+@define-color theme_selected_fg_color @forja_accent_fg;
+@define-color insensitive_bg_color @forja_bg;
+@define-color insensitive_fg_color @forja_fg3;
+@define-color borders @forja_border;
+@define-color unfocused_borders @forja_border;
+@define-color warning_color @forja_yellow;
+@define-color error_color @forja_red;
+@define-color success_color @forja_green;
+
+/* ---------- Base ---------- */
+* {
+  font-family: "Geist", "Inter", "Cantarell", sans-serif;
+  outline-color: alpha(@forja_focus, 0.7);
+  -gtk-secondary-caret-color: @forja_accent;
+}
+
+window, .background, dialog, messagedialog {
+  background-color: @forja_bg;
+  color: @forja_fg;
+}
+
+.view, iconview, textview text, treeview.view, list, row,
+scrolledwindow viewport {
+  background-color: @forja_view;
+  color: @forja_fg;
+}
+
+.dim-label, label.separator, .subtitle { color: @forja_fg3; opacity: 1; }
+
+/* Selection */
+*:selected, .view:selected, treeview.view:selected, row:selected,
+iconview:selected, selection, entry selection, textview text selection {
+  background-color: alpha(@forja_accent, 0.22);
+  color: @forja_fg;
+}
+row:selected label, row:selected image { color: @forja_fg; }
+
+separator { background-color: @forja_border; }
+
+/* ---------- Header bars ---------- */
+headerbar, .titlebar:not(headerbar), headerbar:backdrop {
+  background-image: none;
+  background-color: @forja_bg;
+  color: @forja_fg;
+  border-color: @forja_border;
+  box-shadow: inset 0 -1px @forja_border;
+  min-height: 40px;
+}
+headerbar .title { font-weight: 500; letter-spacing: -0.2px; color: @forja_fg; }
+headerbar:backdrop .title, .titlebar:backdrop .title { color: @forja_fg3; }
+
+/* Window titlebar (Muffin draws server-side frames from these rules too):
+   slim 29px bar (same as Dracula-slim), centered title, controls 9px from the edge */
+headerbar.default-decoration, .titlebar.default-decoration {
+  min-height: 22px;
+  padding: 3px 11px;
+}
+headerbar .subtitle { color: @forja_fg3; }
+
+/* ---------- Sidebars ---------- */
+.sidebar, placessidebar, stacksidebar, .navigation-sidebar,
+placessidebar list, stacksidebar list {
+  background-color: @forja_sidebar;
+  color: @forja_fg2;
+  border-color: @forja_border;
+}
+placessidebar row, stacksidebar row { border-radius: 8px; margin: 1px 8px; min-height: 34px; padding: 0 4px; background-color: transparent; }
+.sidebar list, stacksidebar list, placessidebar list { background-color: @forja_sidebar; }
+stacksidebar list { padding: 7px 0; }
+stacksidebar list separator { background-color: transparent; min-height: 0; margin: 0; }
+placessidebar row:hover, stacksidebar row:hover { background-color: rgba(255, 255, 255, 0.04); }
+placessidebar row:selected, stacksidebar row:selected {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: @forja_fg;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  background-image: none;
+  background-color: @forja_button;
+  color: @forja_fg;
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  min-height: 26px;
+  padding: 4px 14px;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  transition: background-color 150ms ease;
+}
+button:hover { background-color: @forja_button_hv; }
+button:active, button:checked { background-color: #4a4947; box-shadow: none; }
+button:disabled { background-color: alpha(@forja_button, 0.5); color: @forja_fg3; box-shadow: none; }
+button:backdrop { background-image: none; background-color: @forja_button; }
+
+button.flat, headerbar button.flat,
+headerbar button:not(.suggested-action):not(.destructive-action):not(.titlebutton) {
+  background-color: transparent;
+  box-shadow: none;
+}
+headerbar button:not(.titlebutton):hover, button.flat:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+button.suggested-action, button.suggested-action:backdrop {
+  background-image: none;
+  text-shadow: none;
+  background-color: @forja_accent;
+  color: @forja_accent_fg;
+  box-shadow: none;
+  font-weight: 500;
+}
+button.suggested-action:hover { background-image: none; background-color: @forja_fg; }
+button.suggested-action:active { background-image: none; background-color: #d9d4c8; }
+button.suggested-action label { color: @forja_accent_fg; }
+
+button.destructive-action, button.destructive-action:backdrop {
+  background-image: none;
+  text-shadow: none;
+  background-color: @forja_red;
+  color: @forja_fg;
+  box-shadow: none;
+}
+/* Figma "Destructive, Hover": the red fill drops to near-black */
+button.destructive-action:hover { background-image: none; background-color: #191918; }
+button.destructive-action label { color: @forja_fg; }
+button.destructive-action:active { background-image: none; background-color: #0e0d0c; }
+
+/* ---------- Entries ---------- */
+entry, spinbutton:not(.vertical), searchbar entry {
+  background-image: none;
+  background-color: @forja_view;
+  color: @forja_fg;
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  min-height: 34px;
+  padding: 0 10px;
+}
+entry:focus, spinbutton:focus {
+  box-shadow: 0 0 0 1px alpha(@forja_focus, 0.9), 0 0 0 3px alpha(@forja_focus, 0.25);
+}
+entry image { color: @forja_fg3; }
+entry placeholder, entry .placeholder { color: @forja_fg3; }
+
+/* ---------- Switches / checks / radios ---------- */
+switch {
+  background-image: none;
+  background-color: @forja_button;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  min-width: 40px;
+  min-height: 24px;
+  font-size: 0;
+}
+switch:checked { background-color: @forja_accent; }
+switch slider {
+  background-image: none;
+  background-color: @forja_fg;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  min-width: 18px;
+  min-height: 18px;
+  margin: 3px;
+}
+switch:checked slider { background-color: @forja_accent_fg; }
+
+check, radio {
+  background-image: none;
+  background-color: @forja_view;
+  border: none;
+  box-shadow: inset 0 0 0 1px alpha(@forja_fg, 0.25);
+}
+check { border-radius: 4px; }
+check:checked, radio:checked, check:indeterminate {
+  background-color: @forja_accent;
+  color: @forja_accent_fg;
+  box-shadow: none;
+}
+
+/* ---------- Scales / progress ---------- */
+scale trough, progressbar trough, levelbar trough {
+  background-image: none;
+  background-color: @forja_button;
+  border: none;
+  border-radius: 999px;
+}
+scale highlight, progressbar progress, levelbar block.filled {
+  background-image: none;
+  background-color: @forja_accent;
+  border: none;
+  border-radius: 999px;
+}
+scale slider {
+  background-image: none;
+  background-color: @forja_fg;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Popovers & menus ---------- */
+popover, popover.background, menu, .menu, .context-menu {
+  background-color: @forja_raised;
+  color: @forja_fg;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px @forja_border, 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+menu menuitem, .menu menuitem, popover modelbutton {
+  border-radius: 6px;
+  color: @forja_fg;
+}
+menu menuitem:hover, popover modelbutton:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: @forja_fg;
+}
+menubar, .menubar { background-color: @forja_bg; box-shadow: inset 0 -1px @forja_border; }
+
+tooltip, tooltip.background {
+  background-color: #000000;
+  color: @forja_fg;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px @forja_border;
+}
+
+/* ---------- Notebooks / frames ---------- */
+notebook > header { background-color: @forja_bg; border-color: @forja_border; }
+notebook > header tab { color: @forja_fg3; }
+notebook > header tab:checked { color: @forja_fg; box-shadow: inset 0 -2px @forja_accent; }
+notebook > stack:not(:only-child) { background-color: @forja_view; }
+
+frame > border, .frame { border-color: @forja_border; border-radius: 10px; }
+
+/* Grouped rows: a #333230 card, 10px corners, hairline separators */
+frame > list, frame > border + list, list.frame, list.boxed-list {
+  background-color: @forja_card;
+  border-radius: 10px;
+}
+frame > list > row, list.frame > row, list.boxed-list > row {
+  background-color: transparent;
+  min-height: 60px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+frame > list > row:last-child, list.frame > row:last-child, list.boxed-list > row:last-child { border-bottom: none; }
+frame > list > row:hover, list.boxed-list > row:hover { background-color: rgba(255, 255, 255, 0.03); }
+frame > list > row:selected, list.boxed-list > row:selected { background-color: rgba(255, 255, 255, 0.06); }
+
+/* ---------- Scrollbars ---------- */
+scrollbar { background-color: transparent; border: none; }
+scrollbar slider {
+  background-color: alpha(@forja_fg, 0.22);
+  border: none;
+  border-radius: 999px;
+  min-width: 6px;
+  min-height: 6px;
+}
+scrollbar slider:hover { background-color: alpha(@forja_fg, 0.38); }
+
+/* ---------- Infobars ---------- */
+infobar.info > revealer > box { background-color: @forja_raised; }
+infobar.error > revealer > box { background-color: alpha(@forja_red, 0.2); }
+infobar.warning > revealer > box { background-color: alpha(@forja_yellow, 0.2); }
+
+/* ---------- Links ---------- */
+*:link, button.link > label { color: #e6e1d6; }
+*:visited { color: @forja_fg2; }
+
+/* ---------- Window controls: 14px dots 4px apart, minimize · maximize · close ----------
+   Figma "Window Control": Default (dot), Hover (dark glyph), Pressed (darker),
+   Backdrop (gray). Selectors repeat the .default-decoration form so they beat
+   Adwaita's 26px titlebutton sizing in server-side frames. */
+headerbar button.titlebutton,
+.titlebar button.titlebutton,
+headerbar.default-decoration button.titlebutton,
+.titlebar.default-decoration button.titlebutton {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0;
+  margin: 0 -1px; /* Muffin reserves 22px per button: pull the dots to ~4px apart */
+  border: none;
+  border-radius: 999px;
+  background-image: none;
+  background-color: #3a3937;
+  box-shadow: none;
+  color: transparent;
+  -gtk-icon-shadow: none;
+}
+headerbar button.titlebutton image,
+.titlebar button.titlebutton image { opacity: 0; color: transparent; -gtk-icon-transform: scale(0.7); }
+headerbar button.titlebutton:hover image,
+.titlebar button.titlebutton:hover image,
+headerbar button.titlebutton:active image,
+.titlebar button.titlebutton:active image { opacity: 1; color: rgba(23, 22, 21, 0.85); }
+
+headerbar button.titlebutton.close, .titlebar button.titlebutton.close,
+.titlebar.default-decoration button.titlebutton.close,
+headerbar button.titlebutton.close:hover, .titlebar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:backdrop:hover { background-image: none; background-color: #ff5b4f; }
+headerbar button.titlebutton.minimize, .titlebar button.titlebutton.minimize,
+.titlebar.default-decoration button.titlebutton.minimize,
+headerbar button.titlebutton.minimize:hover, .titlebar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.minimize:backdrop:hover { background-image: none; background-color: #e41d91; }
+headerbar button.titlebutton.maximize, .titlebar button.titlebutton.maximize,
+.titlebar.default-decoration button.titlebutton.maximize,
+headerbar button.titlebutton.maximize:hover, .titlebar button.titlebutton.maximize:hover,
+.titlebar button.titlebutton.maximize:backdrop:hover { background-image: none; background-color: #0a72ef; }
+
+.titlebar button.titlebutton.close:active    { background-image: none; background-color: #c9372d; }
+.titlebar button.titlebutton.minimize:active { background-image: none; background-color: #a8126a; }
+.titlebar button.titlebutton.maximize:active { background-image: none; background-color: #0857b8; }
+
+.titlebar button.titlebutton.close:backdrop,
+.titlebar button.titlebutton.minimize:backdrop,
+.titlebar button.titlebutton.maximize:backdrop,
+.titlebar.default-decoration button.titlebutton:backdrop { background-image: none; background-color: #3a3937; }
+
+/* Rounded window corners for CSD windows */
+decoration { border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(226, 226, 226, 0.10), 0 12px 32px rgba(0, 0, 0, 0.5); }
+decoration:backdrop { box-shadow: 0 0 0 1px rgba(226, 226, 226, 0.08), 0 6px 16px rgba(0, 0, 0, 0.35); }
+headerbar, .titlebar { border-radius: 10px 10px 0 0; }
+.maximized headerbar, .tiled headerbar, .maximized decoration { border-radius: 0; }
