@@ -6,8 +6,8 @@ const Meta = imports.gi.Meta;
 // Window shadow classes; menus and tooltips keep Muffin's own shadows.
 const CLASSES = ["normal", "dialog", "modal_dialog", "utility", "border"];
 // [blur radius, y offset, opacity 0-255]
-const FOCUSED = [34, 14, 150];
-const UNFOCUSED = [22, 8, 90];
+const FOCUSED = [48, 22, 175];
+const UNFOCUSED = [28, 12, 95];
 
 let saved = [];
 
